@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Recipe rules (filtering, curation, shopping list) live as pure functions in `src/lib/resep.ts`, tested in `src/test/resep.test.ts`; components only call them. Why: keeps the rules testable without the UI.
+- App data is demo data kept in the browser via `src/hooks/use-resep-data.ts`; role, tab and filters live in the URL search of `/`. Why: the user chose device-only storage with role-pick sign-in.
+- Dark colours follow `prefers-color-scheme` in `src/styles.css`, not a `.dark` class. Why: matches the reference design.
